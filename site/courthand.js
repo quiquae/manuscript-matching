@@ -156,8 +156,9 @@ export function createDealer(lines, seed) {
  * Where to break a long line image into rows that fit the screen.
  *
  * `ink` is the darkness of each pixel column. Each break falls at the
- * lightest column in the last quarter of the room available, which is
- * nearly always a space between words. Returns [start, end) pairs.
+ * lightest column in the last 40% of the room available. Over all 733 lines
+ * that puts 100% of desktop breaks and 90% at phone width with large rows in
+ * a space; the last quarter managed 99% and 78%. Returns [start, end) pairs.
  */
 export function wrapRows(ink, maxWidth) {
   const width = ink.length;
@@ -168,7 +169,7 @@ export function wrapRows(ink, maxWidth) {
     let cut = start + room;
     let lightest = Infinity;
     // From at least one column in, so every row moves forward.
-    for (let x = start + Math.max(1, Math.floor(room * 0.75)); x < start + room; x++) {
+    for (let x = start + Math.max(1, Math.floor(room * 0.6)); x < start + room; x++) {
       let sum = 0;
       for (let k = -3; k <= 3; k++) sum += ink[Math.min(width - 1, Math.max(0, x + k))];
       if (sum < lightest) { lightest = sum; cut = x; }

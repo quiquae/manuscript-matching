@@ -30,8 +30,13 @@ const state = {
   score: 0, count: 0, range: { min: 1220, max: 1440 },
 };
 
-const remember = () => window.localStorage.setItem(
-  PREFS, JSON.stringify({ mode: state.mode, gaps: state.gaps, large: state.large }));
+/** Blocked storage or a full quota loses the preference, never the click. */
+function remember() {
+  try {
+    window.localStorage.setItem(
+      PREFS, JSON.stringify({ mode: state.mode, gaps: state.gaps, large: state.large }));
+  } catch { /* the choice still applies to this visit */ }
+}
 
 const el = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -46,7 +51,10 @@ function drawLine() {
   if (!state.image || !state.ink) return;
   const rowH = state.large ? ROW_HEIGHT.large : ROW_HEIGHT.normal;
   const scale = rowH / state.image.height;
-  const width = box.clientWidth || 640;
+  // clientWidth includes the padding; a row drawn into it would be squeezed.
+  const style = window.getComputedStyle?.(box);
+  const pad = style ? parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) : 0;
+  const width = (box.clientWidth || 640) - (pad || 0);
   const rows = wrapRows(state.ink, width / scale);
   const dpr = window.devicePixelRatio || 1;
   box.replaceChildren(...rows.map(([from, to]) => {
@@ -125,7 +133,10 @@ const gapInputs = () => [...$("gapped").querySelectorAll("input.gap")];
 
 function showHints() {
   const words = tokens(state.line.text);
-  gapInputs().forEach((input, k) => { input.placeholder = `${words[state.gapAt[k]][0]}…`; });
+  // The first letter, not a pilcrow or a dot in front of it.
+  gapInputs().forEach((input, k) => {
+    input.placeholder = `${words[state.gapAt[k]].match(/[\p{L}\p{N}]/u)?.[0] ?? ""}…`;
+  });
   state.hinted = true;
   $("hint").disabled = true;
 }
@@ -133,8 +144,10 @@ function showHints() {
 function checkReading() {
   const words = tokens(state.line.text);
   let graded;
+  let shown;
   if (state.gaps === "all") {
-    graded = alignLine($("whole").value, state.line.text);
+    shown = alignLine($("whole").value, state.line.text);
+    graded = shown.filter((g) => g.grade);
     $("whole").readOnly = true;
   } else {
     graded = gapInputs().map((input, k) => {
@@ -151,7 +164,7 @@ function checkReading() {
   const short = graded.filter((g) => g.grade === "short").length;
   const tally = [`${right} of ${graded.length} read as transcribed`];
   if (short) tally.push(`${short} read but not expanded`);
-  reveal(gained, tally.join(", ") + ".", markedText(graded));
+  reveal(gained, tally.join(", ") + ".", markedText(shown ?? graded));
 }
 
 /** The transcription, each tested word marked with how it was read. */

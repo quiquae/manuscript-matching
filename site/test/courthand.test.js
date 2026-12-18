@@ -72,6 +72,13 @@ test("a whole-line reading is matched word by word, not position by position", (
   assert.ok(alignLine("", truth).every((w) => w.grade === "blank"));
 });
 
+test("a lone pilcrow is not a word, so a perfect reading is perfect", () => {
+  const out = alignLine("Willelmus de Childegate appellat",
+                        "¶ Willelmus de Childegate -- appellat");
+  assert.deepEqual(out.map((w) => w.grade), [null, "right", "right", "right", null, "right"]);
+  assert.deepEqual(out.map((w) => w.word), ["¶", "Willelmus", "de", "Childegate", "--", "appellat"]);
+});
+
 test("dating points fall with distance and never go negative", () => {
   assert.equal(datePoints(1320, 1320), 100);
   assert.ok(datePoints(1330, 1320) > datePoints(1350, 1320));
@@ -86,12 +93,20 @@ test("the slider spans every dated line", () => {
   assert.equal(max % 10, 0);
 });
 
-test("the dealer does not repeat a line until all have been dealt", () => {
+test("a roll's lines do not repeat until all of that roll's have been dealt", () => {
   const deal = createDealer(lines, "seed");
-  const seen = new Set();
-  for (let i = 0; i < lines.length; i++) seen.add(deal().id);
-  assert.equal(seen.size, lines.length);
-  assert.ok(deal().id, "and then it starts again");
+  const size = new Map();
+  for (const l of lines) size.set(l.roll, (size.get(l.roll) ?? 0) + 1);
+  const dealt = new Map();
+  for (let i = 0; i < 3000; i++) {
+    const l = deal();
+    const got = dealt.get(l.roll) ?? [];
+    const sinceRefill = got.slice(got.length - (got.length % size.get(l.roll)));
+    assert.ok(!sinceRefill.includes(l.id), `${l.id} again before ${l.roll} was spent`);
+    got.push(l.id);
+    dealt.set(l.roll, got);
+  }
+  assert.equal(dealt.size, size.size, "every roll is dealt");
 });
 
 test("the dealer spreads lines across decades rather than following the data's clumps", () => {
@@ -112,10 +127,10 @@ test("the dealer spreads lines across decades rather than following the data's c
   assert.ok(counts.size >= decades.size - 1, `only ${counts.size} of ${decades.size} decades dealt`);
 });
 
-test("two lines running never come from the same roll", () => {
+test("two lines running never come from the same roll, across several full cycles", () => {
   const deal = createDealer(lines, "runs");
   let last = deal();
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < lines.length * 5; i++) {
     const line = deal();
     assert.notEqual(line.roll, last.roll, `two from ${line.roll} running`);
     last = line;

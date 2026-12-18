@@ -76,11 +76,14 @@ export function pickGaps(words, n, rng) {
  * A weighted longest common subsequence: an exact word scores 2, its opening
  * letters 1, so a skipped or added word costs only itself and not every word
  * after it. Returns, for each transcribed word, what the reader typed there
- * (or "") and its grade.
+ * (or "") and its grade. A lone mark ("¶", "--") is no word to read: it is
+ * returned with grade null.
  */
 export function alignLine(typedText, truthText) {
   const a = tokens(typedText);
-  const b = tokens(truthText);
+  const all = tokens(truthText);
+  const at = all.map((w, k) => k).filter((k) => norm(all[k]));
+  const b = at.map((k) => all[k]);
   const score = (i, j) => POINTS[gradeWord(a[i], b[j])];
   const best = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) {
@@ -103,7 +106,9 @@ export function alignLine(typedText, truthText) {
       j++;
     }
   }
-  return out;
+  const full = all.map((word) => ({ word, typed: "", grade: null }));
+  at.forEach((k, n) => { full[k] = out[n]; });
+  return full;
 }
 
 /** Points for a dated line: 100 when exact, about a third at 30 years out. */
@@ -120,34 +125,44 @@ export function yearRange(lines) {
 }
 
 /**
- * Deal lines without repeats, spread across the period.
+ * Deal lines spread across the period, never the same roll twice running.
  *
  * 432 of the 733 lines are from the 1250s and 1320s, so drawing uniformly
- * would mostly teach two decades. Instead: a decade at random, a roll in it,
- * a line on that roll, and never the same roll twice running.
+ * would mostly teach two decades. Instead: a decade at random, a roll in it
+ * other than the last one dealt, then a line on that roll not yet seen.
+ *
+ * Each roll refills on its own once its lines are spent. A shared pool did
+ * not: the small decades ran out first and every cycle ended on 8 to 68
+ * lines of JUST 1/734 in a row, each giving away the last answer.
  */
 export function createDealer(lines, seed) {
   const rng = seededRandom(seed);
   const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+  const decades = new Map();
+  for (const l of lines) {
+    const d = Math.floor(l.year / 10);
+    if (!decades.has(d)) decades.set(d, new Map());
+    const rolls = decades.get(d);
+    if (!rolls.has(l.roll)) rolls.set(l.roll, []);
+    rolls.get(l.roll).push(l);
+  }
   const seen = new Set();
   let lastRoll = null;
+  const others = (rolls) => [...rolls.keys()].filter((r) => r !== lastRoll);
   return function next() {
     if (!lines.length) return null;
-    const unseen = lines.filter((l) => !seen.has(l.id));
+    const open = [...decades.keys()].filter((d) => others(decades.get(d)).length);
+    const rolls = decades.get(pick(open.length ? open : [...decades.keys()]));
+    const roll = pick(others(rolls).length ? others(rolls) : [...rolls.keys()]);
+    const pool = rolls.get(roll);
+    let unseen = pool.filter((l) => !seen.has(l.id));
     if (!unseen.length) {
-      seen.clear();
-      return next();
+      pool.forEach((l) => seen.delete(l.id));
+      unseen = pool;
     }
-    // Never the roll just played: its next line would give the date away.
-    const fresh = unseen.filter((l) => l.roll !== lastRoll);
-    const left = fresh.length ? fresh : unseen;
-    const decades = [...new Set(left.map((l) => Math.floor(l.year / 10)))];
-    const decade = pick(decades);
-    const inDecade = left.filter((l) => Math.floor(l.year / 10) === decade);
-    const roll = pick([...new Set(inDecade.map((l) => l.roll))]);
-    const line = pick(inDecade.filter((l) => l.roll === roll));
+    const line = pick(unseen);
     seen.add(line.id);
-    lastRoll = line.roll;
+    lastRoll = roll;
     return line;
   };
 }

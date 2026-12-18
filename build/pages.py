@@ -121,6 +121,7 @@ def _masthead(up="", site_is_h1=False):
   <nav aria-label="Sections">
     <a class="mode" href="{up}index.html">Arrange</a>
     <a class="mode" href="{up}look.html">Look Closer</a>
+    <a class="mode" href="{up}court.html">Court hand</a>
     <a class="mode" href="{up}shelf.html">The Shelf</a>
     <a class="mode" href="{up}search.html">Search</a>
     <a class="mode" href="{up}dating.html">Dating by eye</a>

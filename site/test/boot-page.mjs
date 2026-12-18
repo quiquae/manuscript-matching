@@ -25,7 +25,8 @@ const el = (id) => ({
   id, hidden: false, textContent: "", innerHTML: "", value: "", dataset: {},
   className: "", style: {}, children: [], width: 0, height: 0, disabled: false,
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-  append() {}, appendChild() {}, remove() {}, setAttribute() {}, removeAttribute() {},
+  append() {}, appendChild() {}, replaceChildren() {}, remove() {}, setAttribute() {},
+  removeAttribute() {},
   getAttribute: () => null, addEventListener() {}, removeEventListener() {},
   // A stub cannot parse innerHTML, so children built that way do not exist in
   // it. Answering null made every such component look broken; answering an
@@ -91,6 +92,10 @@ const payload = {
   "context.json": { total: 30, regions: {}, owners: {}, subjects: {} },
   "lookalikes.json": {},
   "vocab.json": { languages: { la: "Latin" }, materials: { perg: "parchment" }, roles: {} },
+  "court.json": Array.from({ length: 12 }, (_, i) => ({
+    id: `l${i}`, text: "Et predictus Johannes venit per attornatum suum", roll: "CP 40/236",
+    cite: "m. 1", year: 1240 + i * 15, term: "Hilary", aalt: "http://aalt/1", w: 3000, h: 128,
+  })),
 };
 globalThis.fetch = async (url) => {
   const name = String(url).split("/").pop();

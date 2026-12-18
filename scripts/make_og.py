@@ -75,7 +75,7 @@ def main() -> None:
     d.text((70, 238), "Matching", font=font(SERIF_BOLD, 82), fill=INK)
     d.text((72, 344), "Put them in order, oldest first.",
            font=font(SERIF_ITALIC, 34), fill=RUBRIC)
-    d.text((72, 404), "Three games, and 2,201 manuscripts",
+    d.text((72, 404), "Four games, and 2,201 manuscripts",
            font=font(SERIF, 26), fill=INK_SOFT)
     d.text((72, 440), "from the Bodleian Libraries.",
            font=font(SERIF, 26), fill=INK_SOFT)

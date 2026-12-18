@@ -540,3 +540,38 @@ h1 a:hover, .site-title a:hover { color: var(--rubric); }
   font-size: .7rem; color: var(--ink-soft); font-variant-numeric: tabular-nums;
   letter-spacing: 0; text-transform: none;
 }
+
+/* ---- Court hand ---------------------------------------------------------- */
+#stage.court { display: block; }
+.court-setup { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: center; margin-bottom: 1.25rem; }
+.court .chip[aria-pressed="true"] { background: var(--rubric); color: var(--parchment); border-color: var(--rubric); }
+.court-card { margin: 0 0 1.25rem; }
+/* Rows of one line, cut at word spaces and stacked. Each row is its own canvas. */
+.court-line {
+  display: flex; flex-direction: column; gap: .35rem; min-height: 4rem;
+  padding: .75rem; background: #efe9df; border: 1px solid var(--rule); box-shadow: var(--shadow);
+}
+.court-line canvas { display: block; max-width: 100%; }
+.court-tools, .court-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.court-text { font-size: 1.15rem; line-height: 2.1; margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.court-text input.gap {
+  font: inherit; font-size: 1rem; padding: .1rem .3rem; max-width: 100%;
+  border: 0; border-bottom: 2px solid var(--edge); background: var(--card); color: var(--ink);
+}
+.court-text input.gap:focus-visible { outline: 2px solid var(--rubric); outline-offset: 1px; }
+#whole { width: 100%; font: inherit; font-size: 1.05rem; padding: .5rem; border: 1px solid var(--edge); background: var(--card); color: var(--ink); }
+#check, #date-commit { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+#court-year { width: 100%; accent-color: var(--rubric); }
+#court-year-out { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+/* Grades: green as transcribed; a short reading shows its expansion in soft ink; a miss in rubric. */
+.g-right { color: var(--green); border-bottom-color: var(--green) !important; }
+.w.g-short { color: var(--ink); }
+.w.g-wrong, .w.g-blank { color: var(--rubric); text-decoration: underline wavy var(--rubric); text-underline-offset: .2em; }
+input.g-wrong, input.g-blank { color: var(--rubric); border-bottom-color: var(--rubric) !important; text-decoration: line-through; }
+.court-about { margin-top: 3rem; max-width: 40rem; font-size: .95rem; }
+.court-about h2 {
+  font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--ink-soft); font-weight: 600; margin: 0 0 .5rem;
+}
+.typed { color: var(--ink-soft); font-size: .9em; }
+.expansion { color: var(--ink-soft); }

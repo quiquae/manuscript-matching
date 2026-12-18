@@ -1,7 +1,8 @@
 # Manuscript Matching
 
-Three browser games that teach you to read a medieval manuscript by eye, built on the Bodleian
-Libraries' open TEI catalogue ([bodleian/medieval-mss](https://github.com/bodleian/medieval-mss)).
+Four browser games that teach you to read a medieval manuscript by eye, built on the Bodleian
+Libraries' open TEI catalogue ([bodleian/medieval-mss](https://github.com/bodleian/medieval-mss))
+and on lines from the English plea rolls.
 
 - **Arrange** — drag a handful of manuscripts into date order, oldest first. The **Daily** round
   deals everyone the same set, seeded from the date, and gives you a spoiler-free grid to paste.
@@ -10,6 +11,9 @@ Libraries' open TEI catalogue ([bodleian/medieval-mss](https://github.com/bodlei
 - **Look Closer** — a page under a near-black veil, opened at 9× on its busiest detail. Pan, zoom,
   spend five looks, then commit to a reading: when, where, on what, in which language — and name
   the hand, graded against the cataloguer's own description of it.
+- **Court hand** — one line from the plea rolls of the king's courts, 1235 to 1423. Fill in one
+  word, three, or the whole line; typing the letters on the membrane ("attorn", "poit") scores half
+  and the answer shows the expansion. Or date the hand to the year. 733 lines from 40 rolls.
 - **The Shelf** — everything you have met, by century and region, with the gaps named.
 - **Search** — the whole corpus in the browser: 2,201 manuscripts by shelfmark, date, origin,
   support or language, each with its own page. No server and no index; the 110 KB play index is
@@ -17,6 +21,24 @@ Libraries' open TEI catalogue ([bodleian/medieval-mss](https://github.com/bodlei
 
 Every round ends with a link back to the Bodleian's own catalogue record. That is the point:
 the game is a front door to 2,201 manuscripts, not a destination.
+
+## Court hand
+
+The lines and their transcriptions are Glyph Machina's training set
+([mzzhang2014/glyph_machina](https://huggingface.co/datasets/mzzhang2014/glyph_machina),
+CC BY-SA 4.0): 4,030 lines from 193 membranes. `scripts/make_court.py` keeps up to four lines of
+six or more words from each membrane whose roll it can name, turns each image from the
+dataset's negative back to dark ink on light, and writes `site/court/*.webp` (128 px tall, about
+20 KB each, 14 MB in all) and `site/data/court.json`. It needs pyarrow and Pillow, so it is run by hand:
+
+```bash
+python3 scripts/make_court.py data/cache/glyph_machina   # the dataset's data/*.parquet
+```
+
+Each roll's year and term come from AALT's own catalogue pages, one row per roll in
+`build/court_rolls.tsv`. Each line links to its roll at AALT, or to the exact photograph when
+AALT holds the image number the dataset's file name gives (36 lines; most such numbers are not
+in AALT's folders, so those lines cite the roll only).
 
 ## The manuscript pages
 
@@ -82,6 +104,7 @@ then keep stale ES modules and an edit appears not to have happened.
     site/         the static site; this directory is what gets deployed
     site/data/    committed build output; puzzles.json is the play index, details.json the prose
     site/ms/      one page per manuscript; gitignored, written by make_pages.py
+    site/court/   Court hand's line images, written by make_court.py
     site/og.png   the link-preview card; `python3 scripts/make_og.py` after a palette change
     data/cache/   downloaded corpus and manifest cache (gitignored)
     docs/specs/   the design
@@ -104,5 +127,12 @@ Enterprise Cloud.
 
 Manuscript images are served from Digital Bodleian under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and are credited in place.
+
+Court hand's transcriptions are Glyph Machina's (Elise Wang, Charlotte Whatley, Michael Zhang,
+Seth Strickland), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
+`site/data/court.json` is shared under the same licence. The line images are cut from AALT's
+photographs of rolls at The National Archives, which are Crown copyright and may be used "only
+for purposes of research, private study or education" (AALT's home page). The game is free and
+educational, and carries the credit line AALT asks for.
 
 

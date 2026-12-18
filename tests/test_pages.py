@@ -227,7 +227,8 @@ def test_the_committed_sitemap_is_not_stale():
     rows = json.loads((BUILT / "puzzles.json").read_text())
     details = json.loads((BUILT / "details.json").read_text())
     offered = sorted(r["slug"] for r in rows if indexable(details.get(r["id"], {})))
-    paths = (["", "look.html", "shelf.html", "search.html", "dating.html", "browse.html"]
+    paths = (["", "look.html", "court.html", "shelf.html", "search.html", "dating.html",
+              "browse.html"]
              + [f"ms/{s}.html" for s in offered])
     committed = Path("site/sitemap.xml")
     if not committed.exists():

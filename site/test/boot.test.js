@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 
 for (const [page, script] of [["index.html", "app.js"], ["look.html", "look.js"],
+                              ["court.html", "court-app.js"],
                               ["shelf.html", "shelf-app.js"], ["search.html", "search.js"]]) {
   test(`${script} boots against ${page}`, () => {
     const out = execFileSync("node", [`${HERE}boot-page.mjs`, page, script],

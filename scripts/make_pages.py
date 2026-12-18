@@ -19,7 +19,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 DATA = SITE / "data"
 
 # The pages that are written by hand and live at the top level.
-HAND_WRITTEN = ["", "look.html", "shelf.html", "search.html", "dating.html"]
+HAND_WRITTEN = ["", "look.html", "court.html", "shelf.html", "search.html", "dating.html"]
 
 
 def _hide_from_icloud(path: Path) -> None:

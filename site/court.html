@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court hand — read and date the plea rolls · Manuscript Matching</title>
+<meta name="description" content="Lines written by the clerks of the king's courts, 1235 to 1423. Fill in the missing words, or say when the line was written.">
+<link rel="canonical" href="https://quiquae.github.io/manuscript-matching/court.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe4">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manuscript Matching">
+<meta property="og:title" content="Court hand — read and date the plea rolls · Manuscript Matching">
+<meta property="og:description" content="Lines written by the clerks of the king's courts, 1235 to 1423. Fill in the missing words, or say when the line was written.">
+<meta property="og:url" content="https://quiquae.github.io/manuscript-matching/court.html">
+<meta property="og:image" content="https://quiquae.github.io/manuscript-matching/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three manuscript pages fanned out, each with a red painted initial.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+
+<header>
+  <h1><a href="index.html">Manuscript Matching</a></h1>
+  <p class="game-name">Court hand</p>
+  <p class="tagline">One line from the plea rolls at a time.</p>
+  <nav aria-label="Sections">
+    <a class="mode" href="index.html">Arrange</a>
+    <a class="mode" href="look.html">Look Closer</a>
+    <a class="mode is-active" href="court.html" aria-current="page">Court hand</a>
+    <a class="mode" href="shelf.html">The Shelf</a>
+    <a class="mode" href="search.html">Search</a>
+    <a class="mode" href="dating.html">Dating by eye</a>
+  </nav>
+</header>
+
+<main>
+  <section id="stage" class="court">
+    <div class="court-setup">
+      <div class="choices" role="group" aria-label="Game">
+        <button type="button" class="chip" id="mode-read" aria-pressed="true">Read a line</button>
+        <button type="button" class="chip" id="mode-date" aria-pressed="false">Date the hand</button>
+      </div>
+      <div class="choices" id="read-setup" role="group" aria-label="Words to fill in">
+        <button type="button" class="chip" id="gaps-1" aria-pressed="true">One word</button>
+        <button type="button" class="chip" id="gaps-3" aria-pressed="false">Three words</button>
+        <button type="button" class="chip" id="gaps-all" aria-pressed="false">The whole line</button>
+      </div>
+    </div>
+
+    <figure class="court-card">
+      <div id="line" class="court-line" role="img" aria-label="A line of handwriting from a plea roll"></div>
+      <figcaption id="line-note" class="note" aria-live="polite"></figcaption>
+      <div class="court-tools">
+        <button type="button" id="bigger" aria-pressed="false">Larger</button>
+        <button type="button" id="skip">Another line</button>
+      </div>
+    </figure>
+
+    <form id="read-form" class="court-form" autocomplete="off">
+      <p id="gapped" class="court-text"></p>
+      <label class="field" id="whole-field" hidden>
+        <span>Type the line as you read it</span>
+        <textarea id="whole" rows="3" spellcheck="false" autocapitalize="off"></textarea>
+      </label>
+      <div class="court-actions">
+        <button type="button" id="hint">Show first letters</button>
+        <button type="submit" id="check">Check</button>
+      </div>
+    </form>
+
+    <form id="date-form" class="court-form" hidden>
+      <label class="field">
+        <span>When was this written?</span>
+        <input type="range" id="court-year" min="1220" max="1440" step="5" value="1330">
+        <output id="court-year-out">1330</output>
+      </label>
+      <button type="submit" id="date-commit">Date it</button>
+    </form>
+
+    <dl id="stats">
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Lines</dt><dd id="count">0</dd></div>
+    </dl>
+  </section>
+
+  <section id="reveal" hidden aria-live="polite"></section>
+
+  <section class="court-about">
+    <h2>About these lines</h2>
+    <p>The plea rolls are the records of the king's courts: the Common Pleas (CP 40),
+    the King's Bench (KB 27), and the justices in eyre and of assize (JUST 1). Every
+    line here was written by one of their clerks, between 1235 and 1423.</p>
+    <p>The transcriptions write the abbreviations out. Where a clerk wrote
+    <em>attorn</em> with a stroke over it, the answer is <em>attornatum</em>. Typing
+    the letters on the membrane scores half, and the answer shows you the rest.
+    Spelling <em>u</em> for <em>v</em> or <em>i</em> for <em>j</em> is never marked
+    wrong.</p>
+    <p>The lines and transcriptions are the set Glyph Machina made to teach a machine
+    to read these rolls: 733 lines from 40 rolls, up to four from each membrane. The
+    dates are AALT's, one per roll.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="attribution">
+    Lines and transcriptions from <a href="https://glyphmachina.com/">Glyph Machina</a>
+    (Elise Wang, Charlotte Whatley, Michael Zhang, Seth Strickland), shared under
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    Photographs from the <a href="http://aalt.law.uh.edu/">Anglo-American Legal
+    Tradition</a>, University of Houston. © Crown copyright images reproduced by
+    permission of The National Archives, London, England; used here for education.
+  </p>
+</footer>
+
+<script type="module" src="court-app.js"></script>
+</body>
+</html>

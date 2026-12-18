@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
 const PAGES = [
   ["../index.html", "../app.js"],
   ["../look.html", "../look.js"],
+  ["../court.html", "../court-app.js"],
   ["../shelf.html", "../shelf-app.js"],
   ["../search.html", "../search.js"],
 ];
